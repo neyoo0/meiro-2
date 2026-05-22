@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+#screen-gameover {
+  background: radial-gradient(ellipse at center, #2e0a0a 0%, #100000 70%);
+  position: relative;
+  overflow: hidden;
+}
+
+.gameover-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  animation: gameover-fade-in 0.8s ease both;
+}
+@keyframes gameover-fade-in {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== GAME OVER タイトル ===== */
+.gameover-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(1.2rem, 4vw, 2.2rem);
+  color: #ff4444;
+  text-shadow:
+    0 0 20px #ff4444,
+    0 0 40px #ff2222,
+    0 0 80px #cc0000;
+  letter-spacing: 0.1em;
+  text-align: center;
+  image-rendering: pixelated;
+  animation: gameover-glow 2s ease-in-out infinite alternate;
+}
+@keyframes gameover-glow {
+  from { text-shadow: 0 0 20px #ff4444, 0 0 40px #ff2222; }
+  to   { text-shadow: 0 0 40px #ff4444, 0 0 80px #ff2222, 0 0 120px #cc0000; }
+}
+
+/* ===== YOUR TIME ラベル ===== */
+.gameover-time-label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(0.5rem, 1.5vw, 0.7rem);
+  color: #ff9999;
+  letter-spacing: 0.25em;
+  margin-top: 8px;
+  margin-bottom: 10px;
+  image-rendering: pixelated;
+}
+
+/* ===== タイマー結果（大きく） ===== */
+#gameover-result-time {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(2.5rem, 9vw, 5.5rem);
+  color: #ffffff;
+  text-shadow:
+    0 0 20px #ff6666,
+    0 0 50px #ff3333,
+    0 0 100px #cc0000;
+  letter-spacing: 0.08em;
+  image-rendering: pixelated;
+  margin-bottom: 32px;
+  animation: gameover-time-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: 0.4s;
+}
+@keyframes gameover-time-pop {
+  from { transform: scale(0.5); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+/* ===== ボタン ===== */
+.gameover-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: min(260px, 80vw);
+}
+.gameover-buttons button {
+  width: 100%;
+  padding: 14px 0;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 50px;
+  letter-spacing: 0.1em;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+#btn-gameover-retry {
+  background: linear-gradient(135deg, #dc2626, #991b1b);
+  color: #fff;
+  box-shadow: 0 0 20px #dc262688, 0 4px 16px #0004;
+}
+#btn-gameover-retry:hover {
+  box-shadow: 0 0 35px #ef4444aa, 0 4px 20px #0006;
+  transform: translateY(-2px);
+}
+#btn-gameover-to-title {
+  background: transparent;
+  color: #94a3b8;
+  border: 2px solid #3d1515;
+  font-size: 0.9rem;
+}
+#btn-gameover-to-title:hover {
+  border-color: #dc2626;
+  color: #fca5a5;
+  box-shadow: 0 0 12px #dc262644;
+}

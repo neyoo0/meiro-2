@@ -1,0 +1,177 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+#screen-game {
+  background: #000010;
+  display: none;
+  flex-direction: column;
+  padding: 0;
+  position: relative;
+}
+#screen-game.active {
+  display: flex;
+}
+
+/* ===== ポーズボタン ===== */
+#btn-pause {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  width: 40px;
+  height: 40px;
+  background: rgba(79, 70, 229, 0.2);
+  border: 1px solid #4f46e5;
+  color: #818cf8;
+  border-radius: 10px;
+  font-size: 1rem;
+  line-height: 1;
+  z-index: 50;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+#btn-pause:hover {
+  background: rgba(79, 70, 229, 0.4);
+}
+
+/* ===== HUD（ステージ名・タイマー） ===== */
+#game-hud {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  text-align: center;
+  pointer-events: none;
+}
+#game-stage-label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.6rem;
+  color: #88ccff;
+  letter-spacing: 0.2em;
+  margin-bottom: 4px;
+  image-rendering: pixelated;
+}
+#game-timer {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1rem;
+  color: #ffffff;
+  text-shadow: 0 0 12px #44aaff, 0 0 24px #2266cc;
+  letter-spacing: 0.08em;
+  image-rendering: pixelated;
+}
+
+/* ===== Three.jsキャンバス ===== */
+#game-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  touch-action: none;
+  z-index: 0;
+}
+
+/* ===== ミニマップ ===== */
+#minimap {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(129, 140, 248, 0.6);
+  box-shadow: 0 0 12px rgba(79, 70, 229, 0.5), inset 0 0 6px rgba(0, 0, 0, 0.6);
+  background: rgba(0, 0, 20, 0.85);
+  z-index: 20;
+  pointer-events: none;
+  display: block;
+}
+
+/* ===== フッター非表示 ===== */
+.game-footer {
+  display: none;
+}
+
+/* ===== スマホ用ダッシュボタン（常時表示・トグル式） ===== */
+#btn-dash {
+  position: fixed;
+  bottom: 36px;
+  left: 36px;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(255, 160, 0, 0.85);
+  border: 3px solid rgba(255, 255, 255, 0.45);
+  color: #fff;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.42rem;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  text-align: center;
+  box-shadow:
+    0 4px 18px rgba(255, 140, 0, 0.55),
+    0 1px 4px rgba(0, 0, 0, 0.5);
+  z-index: 100;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  /* 常に flex 表示 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 2px;
+  transition: background 0.15s, transform 0.08s, box-shadow 0.15s;
+  /* ゲーム画面のときだけ見せる（初期は非表示） */
+  visibility: hidden;
+  opacity: 0;
+}
+
+/* ゲーム画面アクティブ中のみ表示 */
+#screen-game.active #btn-dash {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* PCのマウスデバイスでは非表示 */
+@media (hover: hover) and (pointer: fine) {
+  #btn-dash {
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+}
+
+/* ダッシュON状態 */
+#btn-dash.dash-on {
+  background: rgba(255, 80, 0, 0.95);
+  border-color: rgba(255, 220, 100, 0.9);
+  box-shadow:
+    0 0 20px rgba(255, 120, 0, 0.9),
+    0 4px 18px rgba(255, 80, 0, 0.7),
+    0 1px 4px rgba(0, 0, 0, 0.5);
+  transform: scale(1.06);
+}
+
+#btn-dash:active {
+  transform: scale(0.93);
+}
+
+/* ===== ゲームパッド十字キー選択中のボタン強調 ===== */
+button:focus {
+  outline: none;
+}
+
+button.gamepad-focus,
+button:focus-visible {
+  outline: none;
+  position: relative;
+  box-shadow:
+    0 0 0 2px rgba(0, 0, 0, 0.8),
+    0 0 0 4px #818cf8,
+    0 0 14px rgba(129, 140, 248, 0.9),
+    0 0 28px rgba(129, 140, 248, 0.4),
+    inset 0 0 0 1px rgba(129, 140, 248, 0.3);
+  border-color: #818cf8 !important;
+}

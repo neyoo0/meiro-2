@@ -1,0 +1,86 @@
+#screen-settings {
+  background: radial-gradient(ellipse at center, #0d0d2e 0%, #000010 80%);
+}
+
+.settings-panel {
+  background: rgba(15, 10, 40, 0.9);
+  border: 1px solid #4f46e544;
+  border-radius: 20px;
+  padding: 36px 28px;
+  width: min(380px, 92vw);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: 0 0 40px #7c3aed33;
+}
+
+.settings-panel h2 {
+  text-align: center;
+  font-size: 1.5rem;
+  letter-spacing: 0.2em;
+  color: #c4b5fd;
+  text-shadow: 0 0 12px #7c3aed;
+}
+
+.setting-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.setting-item label {
+  flex: 0 0 120px;
+  font-size: 0.9rem;
+  color: #94a3b8;
+}
+
+.setting-item input[type="range"] {
+  flex: 1;
+  accent-color: #7c3aed;
+  cursor: pointer;
+}
+
+.setting-item span {
+  flex: 0 0 40px;
+  text-align: right;
+  font-size: 0.85rem;
+  color: #c4b5fd;
+}
+
+.setting-desc {
+  background: rgba(255,255,255,0.04);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.setting-desc h3 {
+  font-size: 0.9rem;
+  color: #7c3aed;
+  margin-bottom: 4px;
+  letter-spacing: 0.1em;
+}
+
+.setting-desc p {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  line-height: 1.6;
+}
+
+#btn-settings-back {
+  width: 100%;
+  padding: 12px 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 50px;
+  background: transparent;
+  color: #64748b;
+  border: 2px solid #334155;
+  letter-spacing: 0.05em;
+}
+#btn-settings-back:hover {
+  border-color: #7c3aed;
+  color: #c4b5fd;
+}

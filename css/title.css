@@ -1,0 +1,218 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+#screen-title {
+  background: radial-gradient(ellipse at center, #0a0a2e 0%, #000010 70%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* ===== 通常の星 ===== */
+.title-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.title-stars .star {
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+  animation: twinkle var(--d, 3s) infinite alternate;
+  opacity: var(--op, 0.7);
+}
+@keyframes twinkle {
+  from { opacity: 0.2; transform: scale(1); }
+  to   { opacity: 1;   transform: scale(1.3); }
+}
+
+/* ===== タイトルコンテンツ ===== */
+.title-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  transition: transform 1.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 1.8s ease;
+}
+.title-content.slide-out {
+  transform: translateY(120vh);
+  opacity: 0;
+}
+
+/* ===== タイトルロゴ（ファミコン風ドット） ===== */
+.title-main {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(0.85rem, 3vw, 1.5rem);
+  letter-spacing: 0.05em;
+  text-shadow:
+    0 0 20px #a855f7,
+    0 0 40px #7c3aed,
+    0 0 80px #4f46e5;
+  color: #e0d0ff;
+  text-align: center;
+  line-height: 1.8;
+  image-rendering: pixelated;
+}
+.title-sub {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(0.5rem, 1.8vw, 0.85rem);
+  letter-spacing: 0.3em;
+  text-shadow:
+    0 0 15px #38bdf8,
+    0 0 30px #0ea5e9;
+  color: #bae6fd;
+  text-transform: uppercase;
+  image-rendering: pixelated;
+}
+
+/* ===== ボタン ===== */
+.title-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 30px;
+  width: min(280px, 80vw);
+}
+.title-buttons button {
+  width: 100%;
+  padding: 14px 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: 50px;
+  letter-spacing: 0.1em;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+#btn-start {
+  background: linear-gradient(135deg, #7c3aed, #4f46e5);
+  color: #fff;
+  box-shadow: 0 0 20px #7c3aed88, 0 4px 16px #0004;
+}
+#btn-start:hover {
+  box-shadow: 0 0 35px #a855f7aa, 0 4px 20px #0006;
+  transform: translateY(-2px);
+}
+#btn-start:active {
+  animation: btn-bounce 0.35s ease;
+}
+@keyframes btn-bounce {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(1.12) translateY(-6px); }
+  60%  { transform: scale(0.95) translateY(2px); }
+  100% { transform: scale(1) translateY(0); }
+}
+#btn-settings {
+  background: transparent;
+  color: #94a3b8;
+  border: 2px solid #334155;
+  font-size: 1rem;
+}
+#btn-settings:hover {
+  border-color: #7c3aed;
+  color: #c4b5fd;
+  box-shadow: 0 0 12px #7c3aed44;
+}
+
+/* ===== 転がるボール ===== */
+#title-roll-ball {
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  bottom: 32%;
+  left: -60px;
+  z-index: 2;
+  pointer-events: none;
+}
+#title-roll-ball img,
+#title-roll-ball canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ===== ワープオーバーレイ ===== */
+#warp-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  background: #000008;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+#warp-overlay.active {
+  display: block;
+  opacity: 1;
+}
+#warp-overlay.fade-dark {
+  background: #000;
+  transition: background 0.5s ease;
+}
+
+/* ===== ワープCanvas ===== */
+#warp-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 201;
+  display: none;
+  pointer-events: none;
+}
+#warp-canvas.active {
+  display: block;
+}
+
+/* ===== ステージロゴオーバーレイ ===== */
+#stage-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.75);
+}
+#stage-overlay-text {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(1.8rem, 6vw, 4.5rem);
+  color: #fff;
+  text-shadow:
+    0 0 20px #88aaff,
+    0 0 50px #4466ff,
+    0 0 100px #2233cc;
+  letter-spacing: 0.12em;
+  text-align: center;
+  line-height: 1.6;
+  image-rendering: pixelated;
+}
+
+/* ===== カウントダウン（完全中央固定） ===== */
+#countdown {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 400;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 20vw;
+  color: #fff;
+  text-shadow: 0 0 40px #ffcc00, 0 0 80px #ff8800;
+  pointer-events: none;
+  image-rendering: pixelated;
+  background: transparent;
+}
+#countdown.visible {
+  display: flex;
+}
+#countdown.pop {
+  animation: cnt-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes cnt-pop {
+  0%   { transform: scale(2.5); opacity: 0; }
+  100% { transform: scale(1);   opacity: 1; }
+}

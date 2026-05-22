@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+#screen-pause {
+  background: transparent;
+  z-index: 100;
+}
+.pause-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 16, 0.75);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pause-panel {
+  background: rgba(10, 8, 30, 0.95);
+  border: 1px solid #4f46e5;
+  border-radius: 20px;
+  padding: 32px 28px;
+  width: min(320px, 88vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 0 50px #4f46e555;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.pause-panel h2 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1.2rem;
+  letter-spacing: 0.3em;
+  color: #818cf8;
+  text-shadow: 0 0 16px #4f46e5;
+  margin-bottom: 4px;
+  image-rendering: pixelated;
+}
+
+/* ===== ボタン ===== */
+.pause-panel button {
+  width: 100%;
+  padding: 13px 0;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 50px;
+  letter-spacing: 0.08em;
+}
+#btn-resume {
+  background: linear-gradient(135deg, #7c3aed, #4f46e5);
+  color: #fff;
+  box-shadow: 0 0 18px #7c3aed66;
+}
+#btn-resume:hover {
+  box-shadow: 0 0 30px #a855f799;
+}
+#btn-pause-to-title {
+  background: transparent;
+  color: #64748b;
+  border: 2px solid #334155;
+}
+#btn-pause-to-title:hover {
+  border-color: #7c3aed;
+  color: #c4b5fd;
+}
+
+/* ===== セクションタイトル ===== */
+.pause-section-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.5rem;
+  color: #88aaff;
+  letter-spacing: 0.15em;
+  margin: 8px 0 4px;
+  align-self: flex-start;
+  image-rendering: pixelated;
+}
+
+/* ===== 音量スライダー ===== */
+.pause-volume-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+.pause-volume-row label {
+  font-size: 0.6rem;
+  color: #94a3b8;
+  min-width: 28px;
+  font-family: 'Press Start 2P', monospace;
+  image-rendering: pixelated;
+}
+.pause-volume-row input[type="range"] {
+  flex: 1;
+  accent-color: #7c3aed;
+  height: 4px;
+}
+.pause-volume-row span {
+  font-size: 0.55rem;
+  color: #818cf8;
+  min-width: 30px;
+  text-align: right;
+  font-family: 'Press Start 2P', monospace;
+}
+
+/* ===== 操作説明 ===== */
+.pause-controls-grid {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pause-controls-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.pause-key {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.45rem;
+  background: rgba(79, 70, 229, 0.2);
+  border: 1px solid #4f46e5;
+  color: #a5b4fc;
+  padding: 3px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.05em;
+  image-rendering: pixelated;
+}
+.pause-action {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.42rem;
+  color: #64748b;
+  letter-spacing: 0.05em;
+  image-rendering: pixelated;
+}
+
+/* ===== 区切り線 ===== */
+.pause-divider {
+  width: 100%;
+  height: 1px;
+  background: rgba(79, 70, 229, 0.3);
+  margin: 4px 0;
+}
